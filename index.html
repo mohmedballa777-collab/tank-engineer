@@ -166,46 +166,38 @@
       overflow: hidden !important;
       overscroll-behavior: none;
     }
-    body.home-locked main {
-      flex: 1 1 auto;
-      min-height: 0;
+    body.home-locked #view-home {
+      position: fixed;
+      top: 5.25rem;
+      bottom: 3rem;
+      left: 0;
+      right: 0;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 1.6rem 0.85rem calc(3rem + 0.5rem) 0.85rem !important;
-    }
-    .home-grid-wrap {
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      z-index: 10;
     }
     .home-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(3, minmax(0, 1fr));
-      column-gap: 0.75rem;
-      row-gap: 1.15rem;
+      column-gap: 12px;
+      row-gap: 14px;
       width: 100%;
       height: 100%;
       flex: 1 1 auto;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       min-height: 0;
-      align-items: stretch;
-      justify-items: stretch;
     }
     @media (min-width: 640px) {
-      body.home-locked main {
-        padding: 1.85rem 1.25rem calc(3rem + 0.65rem) 1.25rem !important;
+      body.home-locked #view-home {
+        padding: 18px 20px;
       }
       .home-grid {
-        column-gap: 1rem;
-        row-gap: 1.25rem;
-        max-width: 680px;
+        column-gap: 16px;
+        row-gap: 18px;
       }
     }
     .home-card {
@@ -312,8 +304,8 @@
     /* 3D Theme-Reactive Home Icons */
     .icon-3d {
       position: relative;
-      width: 52px;
-      height: 52px;
+      width: 60px;
+      height: 60px;
       border-radius: 16px;
       display: flex;
       align-items: center;
@@ -326,8 +318,8 @@
     }
     @media (min-width: 640px) {
       .icon-3d {
-        width: 58px;
-        height: 58px;
+        width: 68px;
+        height: 68px;
         border-radius: 18px;
       }
     }
@@ -1320,7 +1312,8 @@
     (function () {
       const STORAGE_KEYS = {
         settings: 'tank_eng_settings_v1',
-        saved: 'tank_eng_saved_v1'
+        saved: 'tank_eng_saved_v1',
+        costs: 'tank_eng_costs_v1'
       };
 
       const defaultSettings = {
@@ -1347,6 +1340,7 @@
 
       const settings = Object.assign({}, defaultSettings, loadJSON(STORAGE_KEYS.settings, {}));
       let savedProjects = loadJSON(STORAGE_KEYS.saved, []);
+      const persistedCosts = loadJSON(STORAGE_KEYS.costs, null);
 
       const [defPL, defPW] = (settings.defaultPlate || '6x1.5').split('x').map(Number);
 
@@ -1447,6 +1441,11 @@
         toast: document.getElementById('toast')
       };
 
+      if (persistedCosts && typeof persistedCosts === 'object') {
+        state.costs = Object.assign(state.costs, persistedCosts, {
+          accPrices: Object.assign({}, state.costs.accPrices, persistedCosts.accPrices || {})
+        });
+      }
       el.inPlateL.value = state.plateL;
       el.inPlateW.value = state.plateW;
       el.inDiameter.value = 0;
@@ -1768,6 +1767,7 @@
                 if (!srcCosts.accPrices) srcCosts.accPrices = {};
                 srcCosts.accPrices[inp.dataset.accPriceKey] = Math.max(0, parseFloat(inp.value) || 0);
                 if (!isCurrent) saveJSON(STORAGE_KEYS.saved, savedProjects);
+                else saveJSON(STORAGE_KEYS.costs, state.costs);
                 renderCost(false);
               });
             });
@@ -1779,6 +1779,7 @@
         srcCosts.platePrice = price;
         srcCosts.labor = labor;
         if (!isCurrent) saveJSON(STORAGE_KEYS.saved, savedProjects);
+        else saveJSON(STORAGE_KEYS.costs, state.costs);
 
         const pSum = count * price;
         const accSum = getAccCostItems(srcAcc, srcCosts.accPrices || {}).reduce((acc, it) => acc + it.qty * it.price, 0);
@@ -1788,6 +1789,78 @@
         document.getElementById('cost-acc-sum').textContent = `${fmt(accSum, 0)} ${cur}`;
         document.getElementById('cost-labor-sum').textContent = `${fmt(labor, 0)} ${cur}`;
         document.getElementById('cost-total').textContent = `${fmt(total, 0)} ${cur}`;
+      }
+
+      const POS_LABELS = {
+        center: 'مركز السقف', edge: 'طرف السقف', back: 'خلف السقف',
+        roof: 'أعلى السقف', 'side-front': 'أسفل الجدار (أمام)', 'side-left': 'أسفل الجدار (جانب)',
+        front: 'الأمام', right: 'اليمين', left: 'اليسار'
+      };
+
+      function getAccessoriesList() {
+        const a = state.acc;
+        const list = [];
+        const hLen = state.type === 'horizontal' ? state.diameter : state.height;
+        if (a.ladder) {
+          const isSpiral = a.ladderType === 'spiral';
+          list.push({
+            name: isSpiral ? 'سلم حلزوني حول التنك' : (a.ladderCage ? 'سلم مستقيم مع قفص حماية' : 'سلم خارجي مستقيم'),
+            qty: `1 (${fmt(hLen + 0.6, 1)} م)`,
+            note: isSpiral ? 'يلتف حول جدار التنك مع درابزين' : (a.ladderCage ? 'يشمل حلقات قفص أمان' : 'ارتفاع التنك + بروز علوي')
+          });
+        }
+        if (a.vent) {
+          list.push({ name: 'هواية علوية (Air Vent)', qty: '1', note: `الموقع: ${POS_LABELS[a.ventPos] || a.ventPos}` });
+        }
+        if (a.manhole) {
+          list.push({ name: 'فتحة فحص (Manhole)', qty: '1', note: `الموقع: ${POS_LABELS[a.manholePos] || a.manholePos}` });
+        }
+        if (a.levelGauge) {
+          list.push({ name: 'مؤشر مستوى السائل', qty: '1', note: 'يُركب جانبياً بارتفاع الجدار' });
+        }
+        if (a.roofRail) {
+          const perim = state.type === 'rectangular' ? 2 * (state.length + state.width) : Math.PI * state.diameter;
+          list.push({ name: 'سياج حماية السقف (Handrail)', qty: `1 (${fmt(perim, 1)} م)`, note: 'يشمل الأعمدة والحواجز حول السقف' });
+        }
+        if (a.lightning) {
+          list.push({ name: 'مانع صواعق (Lightning Rod)', qty: '1', note: 'مثبّت في أعلى نقطة بالسقف مع التأريض' });
+        }
+        if (a.pipesCount > 0) {
+          list.push({ name: 'مواسير دخول / خروج', qty: `${a.pipesCount} × ${a.pipesSize}`, note: `الجهة: ${POS_LABELS[a.nozzlePos] || a.nozzlePos}` });
+        }
+        if (a.valvesCount > 0) {
+          list.push({ name: 'بلوفة (Valves)', qty: `${a.valvesCount} × ${a.valvesSize}`, note: a.valvesCount > 1 ? 'موزّعة بدون تداخل (مقابلة/متباعدة)' : `الجهة: ${POS_LABELS[a.nozzlePos] || a.nozzlePos}` });
+        }
+        return list;
+      }
+
+      function syncAccessoriesUI() {
+        const a = state.acc;
+        document.getElementById('sw-ladder').classList.toggle('on', Boolean(a.ladder));
+        document.getElementById('sw-cage').classList.toggle('on', Boolean(a.ladderCage));
+        document.getElementById('row-ladder-opts').classList.toggle('hidden', !a.ladder);
+        document.getElementById('acc-ladder-type').value = a.ladderType || 'straight';
+        document.getElementById('row-ladder-cage').classList.toggle('hidden', a.ladderType === 'spiral');
+        document.getElementById('sw-vent').classList.toggle('on', Boolean(a.vent));
+        document.getElementById('row-vent-pos').classList.toggle('hidden', !a.vent);
+        document.getElementById('acc-vent-pos').value = a.ventPos || 'center';
+        document.getElementById('sw-manhole').classList.toggle('on', Boolean(a.manhole));
+        document.getElementById('row-manhole-pos').classList.toggle('hidden', !a.manhole);
+        document.getElementById('acc-manhole-pos').value = a.manholePos || 'roof';
+        document.getElementById('sw-gauge').classList.toggle('on', Boolean(a.levelGauge));
+        document.getElementById('sw-rail').classList.toggle('on', Boolean(a.roofRail));
+        document.getElementById('sw-lightning').classList.toggle('on', Boolean(a.lightning));
+        document.getElementById('pipes-count').textContent = a.pipesCount || 0;
+        document.getElementById('acc-pipes-size').value = a.pipesSize || '3"';
+        document.getElementById('valves-count').textContent = a.valvesCount || 0;
+        document.getElementById('acc-valves-size').value = a.valvesSize || '3"';
+        document.getElementById('acc-nozzle-pos').value = a.nozzlePos || 'front';
+        document.getElementById('row-valves-pos').classList.toggle('hidden', (a.pipesCount || 0) === 0 && (a.valvesCount || 0) === 0);
+
+        const cnt = (a.ladder ? 1 : 0) + (a.vent ? 1 : 0) + (a.manhole ? 1 : 0) + (a.levelGauge ? 1 : 0) + (a.roofRail ? 1 : 0) + (a.lightning ? 1 : 0) + (a.pipesCount || 0) + (a.valvesCount || 0);
+        const badge = document.getElementById('acc-count-badge');
+        badge.textContent = cnt;
+        badge.classList.toggle('hidden', cnt === 0);
       }
 
       function populateReportSelect() {
@@ -1807,7 +1880,7 @@
         const isCurrent = state.reportSource === 'current' || !savedProjects[Number(state.reportSource)];
         const src = isCurrent ? state : savedProjects[Number(state.reportSource)];
         const srcAcc = src.acc || state.acc;
-        const srcCosts = src.costs || state.costs;
+        const srcCosts = isCurrent ? (loadJSON(STORAGE_KEYS.costs, null) || state.costs) : (src.costs || state.costs);
         const calc = computeFor(src.type, src.plateL, src.plateW, src);
 
         let dims = '0';
@@ -2455,7 +2528,7 @@
         }
 
         // Level Gauge (front-left 135° on vertical tank — completely clear of spiral stairs!)
-        if (acc.levelGauge) {
+        if (acc.levelGauge === true) {
           const gBase = 0.35;
           const gH = Math.max(0.8, bodyH * 0.72);
           let gx = 0, gz = 0, brOffX = 0, brOffZ = -0.1;
@@ -2644,7 +2717,11 @@
       });
 
       document.querySelectorAll('[data-create-type]').forEach(btn => {
-        btn.addEventListener('click', () => navigateTo('calculator', { tankType: btn.dataset.createType }));
+        btn.addEventListener('click', () => {
+          state.acc.levelGauge = false;
+          syncAccessoriesUI();
+          navigateTo('calculator', { tankType: btn.dataset.createType });
+        });
       });
 
       document.getElementById('btn-header-settings').addEventListener('click', () => navigateTo('settings'));
@@ -2846,7 +2923,9 @@
       function bindSwitch(id, key) {
         const node = document.getElementById(id);
         if (!node) return;
-        node.addEventListener('click', () => {
+        node.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           state.acc[key] = !state.acc[key];
           if (key === 'ladder' && !state.acc.ladder) state.acc.ladderCage = false;
           syncAccessoriesUI();
@@ -2911,6 +2990,7 @@
       });
       document.getElementById('cost-saved-select').addEventListener('change', (e) => {
         state.costSource = e.target.value;
+        state.reportSource = e.target.value;
         renderCost(true);
       });
 
@@ -2922,7 +3002,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
