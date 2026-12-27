@@ -64,6 +64,65 @@
       --footer-bg: #4a1525;
       --footer-accent: #fcd34d;
     }
+    body[data-theme="techblue"] {
+      --primary: #0a3d8f;
+      --primary-mid: #0b5ed7;
+      --primary-soft: #e7f1ff;
+      --primary-border: #b6d4fe;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --bg: #f0f6ff;
+      --header-bg: #0a3d8f;
+      --footer-bg: #0a3d8f;
+      --footer-accent: #7dd3fc;
+    }
+    body[data-theme="black"] {
+      --primary: #111111;
+      --primary-mid: #27272a;
+      --primary-soft: #f4f4f5;
+      --primary-border: #d4d4d8;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --bg: #f3f3f4;
+      --header-bg: #09090b;
+      --footer-bg: #09090b;
+      --footer-accent: #fbbf24;
+    }
+    body[data-theme="white"] {
+      --primary: #1e3a5f;
+      --primary-mid: #2563eb;
+      --primary-soft: #f1f5f9;
+      --primary-border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --bg: #f8fafc;
+      --header-bg: #ffffff;
+      --header-text: #0f172a;
+      --footer-bg: #ffffff;
+      --footer-text: #0f172a;
+      --footer-accent: #1d4ed8;
+    }
+    body[data-theme="white"] .app-header {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+    body[data-theme="white"] .app-header button,
+    body[data-theme="white"] .app-header span {
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body[data-theme="white"] #btn-header-notif,
+    body[data-theme="white"] #btn-header-settings {
+      background-color: #f8fafc !important;
+    }
+    body[data-theme="white"] .app-footer {
+      border-top: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body[data-theme="white"] .app-footer span:first-child {
+      color: #0f172a !important;
+    }
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
@@ -112,7 +171,7 @@
       flex-direction: column;
       overflow: hidden;
       padding-top: 0.75rem;
-      padding-bottom: 0.75rem;
+      padding-bottom: 3.75rem;
     }
     .home-grid-wrap {
       flex: 1;
@@ -272,7 +331,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 pb-16">
 
     <!-- ===== VIEW 1: HOME (Equal 3x3 Grid) ===== -->
     <section id="view-home" class="view-section home-grid-wrap">
@@ -435,7 +494,7 @@
         <div class="lg:col-span-5 flex flex-col gap-3 order-2 lg:order-1">
 
           <!-- Strip 1: Dimensions & Plate Size -->
-          <div class="acc-item open bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="acc-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <button type="button" class="acc-toggle w-full px-4 py-3.5 flex items-center justify-between text-right hover:bg-slate-50 transition">
               <span class="flex items-center gap-2.5 font-extrabold text-slate-800 text-sm">
                 <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
@@ -531,27 +590,74 @@
                 </div>
                 <button type="button" id="sw-ladder" class="switch-btn" aria-label="سلم خارجي"></button>
               </div>
-              <div id="row-ladder-cage" class="hidden flex items-center justify-between gap-2 pr-3 border-r-2 border-amber-200">
-                <div class="text-xs font-bold text-slate-700">قفص حماية للسلم</div>
-                <button type="button" id="sw-cage" class="switch-btn" aria-label="قفص حماية"></button>
+              <div id="row-ladder-opts" class="hidden space-y-2 pr-3 border-r-2 border-amber-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700">نوع السلم</span>
+                  <select id="acc-ladder-type" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
+                    <option value="straight">مستقيم رأسي</option>
+                    <option value="spiral">حلزوني حول التنك</option>
+                  </select>
+                </div>
+                <div id="row-ladder-cage" class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-slate-700">قفص حماية للسلم</div>
+                  <button type="button" id="sw-cage" class="switch-btn" aria-label="قفص حماية"></button>
+                </div>
               </div>
 
               <!-- Vent -->
-              <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-                <div class="font-bold text-slate-800">هواية علوية (Air Vent)</div>
-                <button type="button" id="sw-vent" class="switch-btn" aria-label="هواية علوية"></button>
+              <div class="border-t border-slate-100 pt-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-bold text-slate-800">هواية علوية (Air Vent)</div>
+                  <button type="button" id="sw-vent" class="switch-btn" aria-label="هواية علوية"></button>
+                </div>
+                <div id="row-vent-pos" class="hidden flex items-center justify-between gap-2 pr-3 border-r-2 border-slate-200">
+                  <span class="text-xs font-semibold text-slate-600">مكان الهواية</span>
+                  <select id="acc-vent-pos" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
+                    <option value="center">مركز السقف</option>
+                    <option value="edge">طرف السقف</option>
+                    <option value="back">خلف السقف</option>
+                  </select>
+                </div>
               </div>
 
               <!-- Manhole -->
-              <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-                <div class="font-bold text-slate-800">فتحة فحص (Manhole)</div>
-                <button type="button" id="sw-manhole" class="switch-btn" aria-label="فتحة فحص"></button>
+              <div class="border-t border-slate-100 pt-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-bold text-slate-800">فتحة فحص (Manhole)</div>
+                  <button type="button" id="sw-manhole" class="switch-btn" aria-label="فتحة فحص"></button>
+                </div>
+                <div id="row-manhole-pos" class="hidden flex items-center justify-between gap-2 pr-3 border-r-2 border-slate-200">
+                  <span class="text-xs font-semibold text-slate-600">مكان المانهول</span>
+                  <select id="acc-manhole-pos" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
+                    <option value="roof">أعلى السقف</option>
+                    <option value="side-front">أسفل الجدار (أمام)</option>
+                    <option value="side-left">أسفل الجدار (جانب)</option>
+                  </select>
+                </div>
               </div>
 
               <!-- Level Gauge -->
               <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
                 <div class="font-bold text-slate-800">مؤشر مستوى السائل</div>
                 <button type="button" id="sw-gauge" class="switch-btn" aria-label="مؤشر مستوى السائل"></button>
+              </div>
+
+              <!-- Roof Guardrail -->
+              <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                <div>
+                  <div class="font-bold text-slate-800">سياج حماية السقف (Handrail)</div>
+                  <div class="text-[11px] text-slate-500">حواجز أمان حول محيط السقف</div>
+                </div>
+                <button type="button" id="sw-rail" class="switch-btn" aria-label="سياج حماية السقف"></button>
+              </div>
+
+              <!-- Lightning Arrester -->
+              <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                <div>
+                  <div class="font-bold text-slate-800">مانع صواعق (Lightning Rod)</div>
+                  <div class="text-[11px] text-slate-500">يُثبّت في أعلى نقطة بالسقف</div>
+                </div>
+                <button type="button" id="sw-lightning" class="switch-btn" aria-label="مانع صواعق"></button>
               </div>
 
               <!-- Pipes -->
@@ -573,27 +679,38 @@
               </div>
 
               <!-- Valves -->
-              <div class="border-t border-slate-100 pt-2.5 flex items-center justify-between gap-2 flex-wrap">
-                <div class="font-bold text-slate-800">البلوفة (Valves)</div>
-                <div class="flex items-center gap-2">
-                  <select id="acc-valves-size" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
-                    <option value='2"'>2"</option>
-                    <option value='3"' selected>3"</option>
-                    <option value='4"'>4"</option>
-                    <option value='6"'>6"</option>
-                  </select>
-                  <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden">
-                    <button type="button" id="valves-minus" class="w-7 h-7 bg-slate-100 hover:bg-slate-200 font-bold">-</button>
-                    <span id="valves-count" class="w-7 text-center text-xs font-extrabold">0</span>
-                    <button type="button" id="valves-plus" class="w-7 h-7 bg-slate-100 hover:bg-slate-200 font-bold">+</button>
+              <div class="border-t border-slate-100 pt-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="font-bold text-slate-800">البلوفة (Valves)</div>
+                  <div class="flex items-center gap-2">
+                    <select id="acc-valves-size" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
+                      <option value='2"'>2"</option>
+                      <option value='3"' selected>3"</option>
+                      <option value='4"'>4"</option>
+                      <option value='6"'>6"</option>
+                    </select>
+                    <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden">
+                      <button type="button" id="valves-minus" class="w-7 h-7 bg-slate-100 hover:bg-slate-200 font-bold">-</button>
+                      <span id="valves-count" class="w-7 text-center text-xs font-extrabold">0</span>
+                      <button type="button" id="valves-plus" class="w-7 h-7 bg-slate-100 hover:bg-slate-200 font-bold">+</button>
+                    </div>
                   </div>
+                </div>
+                <div id="row-valves-pos" class="hidden flex items-center justify-between gap-2 pr-3 border-r-2 border-slate-200">
+                  <span class="text-xs font-semibold text-slate-600">جهة المواسير والبلوفة</span>
+                  <select id="acc-nozzle-pos" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold">
+                    <option value="front">الأمام</option>
+                    <option value="back">الخلف</option>
+                    <option value="right">اليمين</option>
+                    <option value="left">اليسار</option>
+                  </select>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Strip 3: Results -->
-          <div class="acc-item open bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="acc-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <button type="button" class="acc-toggle w-full px-4 py-3.5 flex items-center justify-between text-right hover:bg-slate-50 transition">
               <span class="flex items-center gap-2.5 font-extrabold text-slate-800 text-sm">
                 <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -914,7 +1031,7 @@
         <h2 class="text-xl font-extrabold text-slate-900 mb-2">الإعدادات</h2>
 
         <!-- Strip 1: App Colors & Theme -->
-        <div class="acc-item open bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="acc-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <button type="button" class="acc-toggle w-full px-4 py-3.5 flex items-center justify-between text-right hover:bg-slate-50 transition">
             <span class="flex items-center gap-2.5 font-extrabold text-slate-800 text-sm">
               <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
@@ -931,17 +1048,25 @@
                 <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#0f2942 50%,#d97706 50%);"></span>
                 <span class="text-xs font-bold text-slate-800">كحلي هندسي</span>
               </button>
+              <button type="button" data-theme-pick="techblue" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
+                <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#0a3d8f 50%,#0ea5e9 50%);"></span>
+                <span class="text-xs font-bold text-slate-800">أزرق تقني</span>
+              </button>
+              <button type="button" data-theme-pick="white" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
+                <span class="w-7 h-7 rounded-full shrink-0 border border-slate-300" style="background: linear-gradient(135deg,#ffffff 50%,#1d4ed8 50%);"></span>
+                <span class="text-xs font-bold text-slate-800">أبيض رسمي</span>
+              </button>
+              <button type="button" data-theme-pick="black" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
+                <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#09090b 50%,#f59e0b 50%);"></span>
+                <span class="text-xs font-bold text-slate-800">أسود كلاسيكي</span>
+              </button>
+              <button type="button" data-theme-pick="slate" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
+                <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#1e293b 50%,#64748b 50%);"></span>
+                <span class="text-xs font-bold text-slate-800">رمادي فولاذي</span>
+              </button>
               <button type="button" data-theme-pick="emerald" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
                 <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#0f3d2e 50%,#d97706 50%);"></span>
                 <span class="text-xs font-bold text-slate-800">أخضر صناعي</span>
-              </button>
-              <button type="button" data-theme-pick="slate" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
-                <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#1e293b 50%,#0284c7 50%);"></span>
-                <span class="text-xs font-bold text-slate-800">رمادي فولاذي</span>
-              </button>
-              <button type="button" data-theme-pick="burgundy" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition">
-                <span class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg,#4a1525 50%,#b45309 50%);"></span>
-                <span class="text-xs font-bold text-slate-800">عنابي رسمي</span>
               </button>
             </div>
           </div>
@@ -1029,7 +1154,7 @@
   </main>
 
   <!-- Persistent Footer -->
-  <footer class="app-footer border-t border-white/10 mt-auto">
+  <footer class="app-footer fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 shadow-[0_-2px_10px_rgba(0,0,0,0.08)]">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between text-xs sm:text-sm font-bold">
       <span class="text-white/95">منظومة المستقبل</span>
       <span class="app-footer-accent tracking-wider" dir="ltr">TANK ENGINEER</span>
@@ -1100,14 +1225,20 @@
         notifOpen: false,
         acc: {
           ladder: false,
+          ladderType: 'straight',
           ladderCage: false,
           vent: false,
+          ventPos: 'center',
           manhole: false,
+          manholePos: 'roof',
           levelGauge: false,
           pipesCount: 0,
           pipesSize: '3"',
           valvesCount: 0,
-          valvesSize: '3"'
+          valvesSize: '3"',
+          nozzlePos: 'front',
+          roofRail: false,
+          lightning: false
         }
       };
 
@@ -1411,31 +1542,45 @@
         document.getElementById('cost-total').textContent = `${fmt(total, 0)} ${cur}`;
       }
 
+      const POS_LABELS = {
+        center: 'مركز السقف', edge: 'طرف السقف', back: 'خلف السقف',
+        roof: 'أعلى السقف', 'side-front': 'أسفل الجدار (أمام)', 'side-left': 'أسفل الجدار (جانب)',
+        front: 'الأمام', right: 'اليمين', left: 'اليسار'
+      };
+
       function getAccessoriesList() {
         const a = state.acc;
         const list = [];
         const hLen = state.type === 'horizontal' ? state.diameter : state.height;
         if (a.ladder) {
+          const isSpiral = a.ladderType === 'spiral';
           list.push({
-            name: a.ladderCage ? 'سلم خارجي مع قفص حماية' : 'سلم خارجي',
+            name: isSpiral ? 'سلم حلزوني حول التنك' : (a.ladderCage ? 'سلم مستقيم مع قفص حماية' : 'سلم خارجي مستقيم'),
             qty: `1 (${fmt(hLen + 0.6, 1)} م)`,
-            note: a.ladderCage ? 'يشمل حلقات قفص أمان' : 'ارتفاع التنك + بروز علوي'
+            note: isSpiral ? 'يلتف حول جدار التنك مع درابزين' : (a.ladderCage ? 'يشمل حلقات قفص أمان' : 'ارتفاع التنك + بروز علوي')
           });
         }
         if (a.vent) {
-          list.push({ name: 'هواية علوية (Air Vent)', qty: '1', note: 'تُركب على السقف' });
+          list.push({ name: 'هواية علوية (Air Vent)', qty: '1', note: `الموقع: ${POS_LABELS[a.ventPos] || a.ventPos}` });
         }
         if (a.manhole) {
-          list.push({ name: 'فتحة فحص (Manhole)', qty: '1', note: 'للتنظيف والصيانة' });
+          list.push({ name: 'فتحة فحص (Manhole)', qty: '1', note: `الموقع: ${POS_LABELS[a.manholePos] || a.manholePos}` });
         }
         if (a.levelGauge) {
           list.push({ name: 'مؤشر مستوى السائل', qty: '1', note: 'يُركب جانبياً بارتفاع الجدار' });
         }
         if (a.pipesCount > 0) {
-          list.push({ name: 'مواسير دخول / خروج', qty: `${a.pipesCount} × ${a.pipesSize}`, note: 'مخارج سفلية وعلوية' });
+          list.push({ name: 'مواسير دخول / خروج', qty: `${a.pipesCount} × ${a.pipesSize}`, note: `الجهة: ${POS_LABELS[a.nozzlePos] || a.nozzlePos}` });
+        }
+        if (a.roofRail) {
+          const perim = state.type === 'rectangular' ? 2 * (state.length + state.width) : Math.PI * state.diameter;
+          list.push({ name: 'سياج حماية السقف (Handrail)', qty: `1 (${fmt(perim, 1)} م)`, note: 'يشمل الأعمدة والحواجز حول السقف' });
+        }
+        if (a.lightning) {
+          list.push({ name: 'مانع صواعق (Lightning Rod)', qty: '1', note: 'مثبّت في أعلى نقطة بالسقف مع التأريض' });
         }
         if (a.valvesCount > 0) {
-          list.push({ name: 'بلوفة (Valves)', qty: `${a.valvesCount} × ${a.valvesSize}`, note: 'تركب على خطوط المواسير' });
+          list.push({ name: 'بلوفة (Valves)', qty: `${a.valvesCount} × ${a.valvesSize}`, note: a.valvesCount > 1 ? 'موزّعة بدون تداخل (مقابلة/متباعدة)' : `الجهة: ${POS_LABELS[a.nozzlePos] || a.nozzlePos}` });
         }
         return list;
       }
@@ -1444,16 +1589,26 @@
         const a = state.acc;
         document.getElementById('sw-ladder').classList.toggle('on', a.ladder);
         document.getElementById('sw-cage').classList.toggle('on', a.ladderCage);
-        document.getElementById('row-ladder-cage').classList.toggle('hidden', !a.ladder);
+        document.getElementById('row-ladder-opts').classList.toggle('hidden', !a.ladder);
+        document.getElementById('acc-ladder-type').value = a.ladderType;
+        document.getElementById('row-ladder-cage').classList.toggle('hidden', a.ladderType === 'spiral');
         document.getElementById('sw-vent').classList.toggle('on', a.vent);
+        document.getElementById('row-vent-pos').classList.toggle('hidden', !a.vent);
+        document.getElementById('acc-vent-pos').value = a.ventPos;
         document.getElementById('sw-manhole').classList.toggle('on', a.manhole);
+        document.getElementById('row-manhole-pos').classList.toggle('hidden', !a.manhole);
+        document.getElementById('acc-manhole-pos').value = a.manholePos;
         document.getElementById('sw-gauge').classList.toggle('on', a.levelGauge);
+        document.getElementById('sw-rail').classList.toggle('on', a.roofRail);
+        document.getElementById('sw-lightning').classList.toggle('on', a.lightning);
         document.getElementById('pipes-count').textContent = a.pipesCount;
         document.getElementById('acc-pipes-size').value = a.pipesSize;
         document.getElementById('valves-count').textContent = a.valvesCount;
         document.getElementById('acc-valves-size').value = a.valvesSize;
+        document.getElementById('acc-nozzle-pos').value = a.nozzlePos;
+        document.getElementById('row-valves-pos').classList.toggle('hidden', a.pipesCount === 0 && a.valvesCount === 0);
 
-        const cnt = (a.ladder ? 1 : 0) + (a.vent ? 1 : 0) + (a.manhole ? 1 : 0) + (a.levelGauge ? 1 : 0) + a.pipesCount + a.valvesCount;
+        const cnt = (a.ladder ? 1 : 0) + (a.vent ? 1 : 0) + (a.manhole ? 1 : 0) + (a.levelGauge ? 1 : 0) + (a.roofRail ? 1 : 0) + (a.lightning ? 1 : 0) + a.pipesCount + a.valvesCount;
         const badge = document.getElementById('acc-count-badge');
         badge.textContent = cnt;
         badge.classList.toggle('hidden', cnt === 0);
@@ -1618,7 +1773,7 @@
           applyView(st.view, { tankType: st.tankType });
         } else {
           function applyTheme(themeName) {
-        const t = ['navy', 'emerald', 'slate', 'burgundy'].includes(themeName) ? themeName : 'navy';
+        const t = ['navy', 'techblue', 'white', 'black', 'slate', 'emerald', 'burgundy'].includes(themeName) ? themeName : 'navy';
         document.body.setAttribute('data-theme', t);
         document.querySelectorAll('.theme-swatch').forEach(sw => {
           sw.classList.toggle('active', sw.dataset.themePick === t);
@@ -1635,46 +1790,7 @@
       document.querySelectorAll('.theme-swatch').forEach(btn => {
         btn.addEventListener('click', () => {
           settings.theme = btn.dataset.themePick;
-          // Accessories event bindings
-      function bindSwitch(id, key) {
-        document.getElementById(id).addEventListener('click', () => {
-          state.acc[key] = !state.acc[key];
-          if (key === 'ladder' && !state.acc.ladder) state.acc.ladderCage = false;
-          syncAccessoriesUI();
-          renderCalculator();
-        });
-      }
-      bindSwitch('sw-ladder', 'ladder');
-      bindSwitch('sw-cage', 'ladderCage');
-      bindSwitch('sw-vent', 'vent');
-      bindSwitch('sw-manhole', 'manhole');
-      bindSwitch('sw-gauge', 'levelGauge');
-
-      document.getElementById('pipes-minus').addEventListener('click', () => {
-        state.acc.pipesCount = Math.max(0, state.acc.pipesCount - 1);
-        syncAccessoriesUI(); renderCalculator();
-      });
-      document.getElementById('pipes-plus').addEventListener('click', () => {
-        state.acc.pipesCount = Math.min(8, state.acc.pipesCount + 1);
-        syncAccessoriesUI(); renderCalculator();
-      });
-      document.getElementById('acc-pipes-size').addEventListener('change', (e) => {
-        state.acc.pipesSize = e.target.value; renderCalculator();
-      });
-      document.getElementById('valves-minus').addEventListener('click', () => {
-        state.acc.valvesCount = Math.max(0, state.acc.valvesCount - 1);
-        syncAccessoriesUI(); renderCalculator();
-      });
-      document.getElementById('valves-plus').addEventListener('click', () => {
-        state.acc.valvesCount = Math.min(8, state.acc.valvesCount + 1);
-        syncAccessoriesUI(); renderCalculator();
-      });
-      document.getElementById('acc-valves-size').addEventListener('change', (e) => {
-        state.acc.valvesSize = e.target.value; renderCalculator();
-      });
-
-      syncAccessoriesUI();
-      applyTheme(settings.theme);
+          applyTheme(settings.theme);
           saveJSON(STORAGE_KEYS.settings, settings);
           showToast('تم تغيير ألوان التطبيق');
         });
@@ -1965,104 +2081,291 @@
           wallZ = (state.width * s) / 2;
         }
 
-        // Ladder (+ optional safety cage)
+        // Ladder (Straight OR Spiral around right & back — NEVER crosses front-left Level Gauge!)
         if (acc.ladder) {
-          const lx = state.type === 'horizontal' ? 0 : radiusX + 0.22;
-          const lz = state.type === 'horizontal' ? wallZ + 0.22 : 0;
-          const lStart = state.type === 'horizontal' ? 0.1 : 0.08;
-          const lH = Math.max(0.8, topY - lStart + 0.35);
-          const lW = 0.36;
           const isH = state.type === 'horizontal';
-          const railGeo = new THREE.CylinderGeometry(0.03, 0.03, lH, 8);
-          [-lW/2, lW/2].forEach(off => {
-            const rail = new THREE.Mesh(railGeo, steelMat);
-            rail.position.set(isH ? lx + off : lx, lStart + lH/2, isH ? lz : lz + off);
-            tankGroup.add(rail);
-          });
-          const rungs = Math.max(4, Math.floor(lH / 0.38));
-          const rungGeo = new THREE.CylinderGeometry(0.02, 0.02, lW, 8);
-          if (isH) rungGeo.rotateZ(Math.PI/2); else rungGeo.rotateX(Math.PI/2);
-          for (let i = 1; i < rungs; i++) {
-            const rung = new THREE.Mesh(rungGeo, steelMat);
-            rung.position.set(lx, lStart + (i / rungs) * (lH - 0.25), lz);
-            tankGroup.add(rung);
-          }
-          if (acc.ladderCage) {
-            const cageStart = lStart + lH * 0.32;
-            const cageCount = Math.max(2, Math.floor((lH * 0.65) / 0.55));
-            for (let i = 0; i <= cageCount; i++) {
-              const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.022, 6, 16), steelMat);
-              hoop.rotation.x = Math.PI / 2;
-              hoop.position.set(isH ? lx : lx + 0.22, cageStart + i * 0.5, isH ? lz + 0.22 : lz);
-              tankGroup.add(hoop);
+          const lStart = isH ? 0.1 : 0.08;
+          const lH = Math.max(0.8, topY - lStart + 0.15);
+
+          if (acc.ladderType === 'spiral' && state.type === 'vertical') {
+            const R = radiusX + 0.36;
+            const steps = Math.max(12, Math.floor(lH * 4.5));
+            const railPts = [];
+            const startAngle = 0.08 * Math.PI;   // right-front (~14 deg)
+            const endAngle = -1.02 * Math.PI;    // wraps around back to left-back (-184 deg), clear of front-left gauge (+135 deg)
+            for (let i = 0; i <= steps; i++) {
+              const frac = i / steps;
+              const angle = startAngle + frac * (endAngle - startAngle);
+              const sy = lStart + frac * (lH - 0.1);
+              const sx = Math.cos(angle) * R;
+              const sz = Math.sin(angle) * R;
+
+              const tread = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.24), steelMat);
+              tread.position.set(sx, sy, sz);
+              tread.rotation.y = -angle;
+              tankGroup.add(tread);
+
+              if (i % 2 === 0 || i === steps) {
+                const postX = Math.cos(angle) * (R + 0.2);
+                const postZ = Math.sin(angle) * (R + 0.2);
+                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.55, 6), brassMat);
+                post.position.set(postX, sy + 0.28, postZ);
+                tankGroup.add(post);
+                railPts.push(new THREE.Vector3(postX, sy + 0.55, postZ));
+              }
+            }
+            if (railPts.length > 1) {
+              const rGeom = new THREE.BufferGeometry().setFromPoints(railPts);
+              tankGroup.add(new THREE.Line(rGeom, new THREE.LineBasicMaterial({ color: 0xf59e0b })));
+            }
+          } else {
+            const lx = isH ? 0 : radiusX + 0.22;
+            const lz = isH ? wallZ + 0.22 : 0;
+            const lW = 0.36;
+            const railGeo = new THREE.CylinderGeometry(0.03, 0.03, lH + 0.2, 8);
+            [-lW/2, lW/2].forEach(off => {
+              const rail = new THREE.Mesh(railGeo, steelMat);
+              rail.position.set(isH ? lx + off : lx, lStart + (lH + 0.2)/2, isH ? lz : lz + off);
+              tankGroup.add(rail);
+            });
+            const rungs = Math.max(4, Math.floor(lH / 0.38));
+            const rungGeo = new THREE.CylinderGeometry(0.02, 0.02, lW, 8);
+            if (isH) rungGeo.rotateZ(Math.PI/2); else rungGeo.rotateX(Math.PI/2);
+            for (let i = 1; i < rungs; i++) {
+              const rung = new THREE.Mesh(rungGeo, steelMat);
+              rung.position.set(lx, lStart + (i / rungs) * (lH - 0.15), lz);
+              tankGroup.add(rung);
+            }
+            if (acc.ladderCage) {
+              const cageStart = lStart + lH * 0.32;
+              const cageCount = Math.max(2, Math.floor((lH * 0.65) / 0.55));
+              for (let i = 0; i <= cageCount; i++) {
+                const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.022, 6, 16), steelMat);
+                hoop.rotation.x = Math.PI / 2;
+                hoop.position.set(isH ? lx : lx + 0.22, cageStart + i * 0.5, isH ? lz + 0.22 : lz);
+                tankGroup.add(hoop);
+              }
             }
           }
         }
 
-        // Air Vent (top)
+        // Air Vent (custom position on roof)
+        let ventX = 0, ventZ = 0;
         if (acc.vent) {
+          if (acc.ventPos === 'edge') { ventX = radiusX * 0.5; ventZ = 0; }
+          else if (acc.ventPos === 'back') { ventX = 0; ventZ = -wallZ * 0.5; }
           const vStem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.42, 16), steelMat);
-          vStem.position.set(0, topY + 0.21, 0);
+          vStem.position.set(ventX, topY + 0.21, ventZ);
           tankGroup.add(vStem);
           const vCap = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.16, 16), brassMat);
-          vCap.position.set(0, topY + 0.46, 0);
+          vCap.position.set(ventX, topY + 0.46, ventZ);
           tankGroup.add(vCap);
         }
 
-        // Manhole (top)
+        // Manhole (roof OR lower side front/left — kept clear of gauge & spiral stairs)
         if (acc.manhole) {
-          const mx = state.type === 'horizontal' ? -radiusX * 0.4 : -radiusX * 0.35;
-          const mz = state.type === 'horizontal' ? 0 : radiusX * 0.28;
-          const mh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 24), steelMat);
-          mh.position.set(mx, topY + 0.11, mz);
-          tankGroup.add(mh);
-          const mhLid = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.06, 24), brassMat);
-          mhLid.position.set(mx, topY + 0.24, mz);
-          tankGroup.add(mhLid);
+          if (acc.manholePos === 'side-front' || acc.manholePos === 'side-left') {
+            const mhY = state.type === 'horizontal' ? (wallZ * 0.72) : 0.75;
+            const mh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.28, 24), steelMat);
+            const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 24), brassMat);
+            if (acc.manholePos === 'side-front') {
+              mh.rotation.x = Math.PI / 2;
+              lid.rotation.x = Math.PI / 2;
+              mh.position.set(radiusX * 0.32, mhY, wallZ + 0.12);
+              lid.position.set(radiusX * 0.32, mhY, wallZ + 0.27);
+            } else {
+              mh.rotation.z = Math.PI / 2;
+              lid.rotation.z = Math.PI / 2;
+              mh.position.set(-radiusX - 0.12, mhY, 0.28);
+              lid.position.set(-radiusX - 0.27, mhY, 0.28);
+            }
+            tankGroup.add(mh);
+            tankGroup.add(lid);
+          } else {
+            const mx = state.type === 'horizontal' ? -radiusX * 0.45 : -radiusX * 0.38;
+            const mz = state.type === 'horizontal' ? 0 : radiusX * 0.3;
+            const mh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 24), steelMat);
+            mh.position.set(mx, topY + 0.11, mz);
+            tankGroup.add(mh);
+            const mhLid = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.06, 24), brassMat);
+            mhLid.position.set(mx, topY + 0.24, mz);
+            tankGroup.add(mhLid);
+          }
         }
 
-        // Level Gauge (front vertical glass tube)
+        // Level Gauge (front-left 135° on vertical tank — completely clear of spiral stairs!)
         if (acc.levelGauge) {
-          const gx = state.type === 'horizontal' ? -radiusX * 0.55 : -radiusX * 0.45;
-          const gz = wallZ + 0.16;
-          const gBase = state.type === 'horizontal' ? 0.35 : 0.35;
+          const gBase = 0.35;
           const gH = Math.max(0.8, bodyH * 0.72);
+          let gx = 0, gz = 0, brOffX = 0, brOffZ = -0.1;
+          if (state.type === 'vertical') {
+            const ga = 0.75 * Math.PI; // 135 deg front-left
+            gx = Math.cos(ga) * (radiusX + 0.18);
+            gz = Math.sin(ga) * (radiusX + 0.18);
+            brOffX = -Math.cos(ga) * 0.1;
+            brOffZ = -Math.sin(ga) * 0.1;
+          } else if (state.type === 'horizontal') {
+            gx = -radiusX * 0.55;
+            gz = wallZ + 0.16;
+          } else {
+            gx = -radiusX * 0.6;
+            gz = wallZ + 0.16;
+          }
           const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, gH, 12), glassMat);
           tube.position.set(gx, gBase + gH / 2, gz);
           tankGroup.add(tube);
           [gBase, gBase + gH].forEach(gy => {
-            const br = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.24), brassMat);
-            br.position.set(gx, gy, gz - 0.1);
+            const br = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.22), brassMat);
+            br.position.set(gx + brOffX, gy, gz + brOffZ);
             tankGroup.add(br);
           });
         }
 
-        // Pipes & Valves (lower front side)
-        const maxNozzles = Math.max(acc.pipesCount, acc.valvesCount);
-        for (let i = 0; i < maxNozzles; i++) {
-          const spread = maxNozzles === 1 ? 0 : ((i / (maxNozzles - 1)) - 0.5) * Math.min(2.6, radiusX * 1.1);
-          const pz = wallZ + 0.4;
-          const py = state.type === 'horizontal' ? (wallZ * 0.55) : 0.55;
-          if (i < acc.pipesCount) {
-            const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.8, 14), steelMat);
-            pipe.rotation.x = Math.PI / 2;
-            pipe.position.set(spread, py, pz);
-            tankGroup.add(pipe);
-          }
-          if (i < acc.valvesCount) {
-            const vBody = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.22, 16), valveRedMat);
-            vBody.rotation.x = Math.PI / 2;
-            vBody.position.set(spread, py, pz + 0.2);
-            tankGroup.add(vBody);
-            const vStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 8), steelMat);
-            vStem.position.set(spread, py + 0.18, pz + 0.2);
-            tankGroup.add(vStem);
-            const vWheel = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.025, 8, 16), valveRedMat);
-            vWheel.rotation.x = Math.PI / 2;
-            vWheel.position.set(spread, py + 0.29, pz + 0.2);
-            tankGroup.add(vWheel);
+        // Roof Guardrail (perimeter safety handrail)
+        if (acc.roofRail) {
+          const railH = 0.52;
+          const postGeo = new THREE.CylinderGeometry(0.025, 0.025, railH, 6);
+          if (state.type === 'vertical') {
+            const rRail = Math.max(0.3, radiusX - 0.08);
+            const postCount = 12;
+            for (let i = 0; i < postCount; i++) {
+              const a = (i / postCount) * Math.PI * 2;
+              const post = new THREE.Mesh(postGeo, brassMat);
+              post.position.set(Math.cos(a) * rRail, topY + railH / 2, Math.sin(a) * rRail);
+              tankGroup.add(post);
+            }
+            [topY + railH * 0.5, topY + railH].forEach(ry => {
+              const ring = new THREE.Mesh(new THREE.TorusGeometry(rRail, 0.025, 8, 48), brassMat);
+              ring.rotation.x = Math.PI / 2;
+              ring.position.y = ry;
+              tankGroup.add(ring);
+            });
+          } else {
+            const rw = state.type === 'horizontal' ? radiusX * 1.8 : radiusX * 2 - 0.12;
+            const rd = state.type === 'horizontal' ? wallZ * 0.7 : wallZ * 2 - 0.12;
+            const corners = [
+              [-rw/2, -rd/2], [rw/2, -rd/2], [rw/2, rd/2], [-rw/2, rd/2]
+            ];
+            corners.forEach(([cx, cz]) => {
+              const post = new THREE.Mesh(postGeo, brassMat);
+              post.position.set(cx, topY + railH / 2, cz);
+              tankGroup.add(post);
+            });
+            [topY + railH * 0.5, topY + railH].forEach(ry => {
+              const pts = [
+                new THREE.Vector3(-rw/2, ry, -rd/2),
+                new THREE.Vector3(rw/2, ry, -rd/2),
+                new THREE.Vector3(rw/2, ry, rd/2),
+                new THREE.Vector3(-rw/2, ry, rd/2),
+                new THREE.Vector3(-rw/2, ry, -rd/2)
+              ];
+              tankGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xf59e0b })));
+            });
           }
         }
+
+        // Lightning Arrester (tall rod on highest point, offset if Vent is at center)
+        if (acc.lightning) {
+          const lx = (acc.vent && acc.ventPos === 'center') ? radiusX * 0.25 : 0;
+          const lz = (acc.vent && acc.ventPos === 'center') ? -wallZ * 0.22 : 0;
+          const rodH = 1.45;
+          const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.08, 12), steelMat);
+          basePlate.position.set(lx, topY + 0.04, lz);
+          tankGroup.add(basePlate);
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, rodH, 10), brassMat);
+          rod.position.set(lx, topY + rodH / 2, lz);
+          tankGroup.add(rod);
+          const tip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.24, 10), brassMat);
+          tip.position.set(lx, topY + rodH + 0.12, lz);
+          tankGroup.add(tip);
+          const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), steelMat);
+          sphere.position.set(lx, topY + rodH * 0.72, lz);
+          tankGroup.add(sphere);
+        }
+
+        // Pipes & Valves (strictly non-overlapping: 2nd nozzle placed on OPPOSITE side, 3+ distributed cleanly!)
+        const sideAngles = { front: Math.PI / 2, right: 0, back: -Math.PI / 2, left: Math.PI };
+        const baseAngle = sideAngles[acc.nozzlePos || 'front'] ?? (Math.PI / 2);
+
+        function placeNozzle(idx, total, kind) {
+          let nx = 0, nz = 0, ny = state.type === 'horizontal' ? (wallZ * 0.52) : 0.58;
+          let rotX = 0, rotZ = 0, dirX = 0, dirZ = 1;
+
+          if (state.type === 'vertical') {
+            let a = baseAngle;
+            if (total === 2) {
+              // Opposite sides! 1st at chosen side, 2nd at opposite (+180 deg)
+              a = baseAngle + idx * Math.PI;
+            } else if (total > 2) {
+              a = baseAngle + (idx / total) * Math.PI * 2;
+            }
+            dirX = Math.cos(a);
+            dirZ = Math.sin(a);
+            nx = dirX * (radiusX + 0.36);
+            nz = dirZ * (radiusX + 0.36);
+            const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.72, 12), steelMat);
+            pipe.rotation.z = Math.PI / 2;
+            pipe.rotation.y = -a;
+            if (kind === 'pipe') {
+              pipe.position.set(nx, ny, nz);
+              tankGroup.add(pipe);
+            } else {
+              const vx = dirX * (radiusX + 0.62);
+              const vz = dirZ * (radiusX + 0.62);
+              const vBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 14), valveRedMat);
+              vBody.rotation.z = Math.PI / 2;
+              vBody.rotation.y = -a;
+              vBody.position.set(vx, ny, vz);
+              tankGroup.add(vBody);
+              const vStem = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.22, 8), steelMat);
+              vStem.position.set(vx, ny + 0.18, vz);
+              tankGroup.add(vStem);
+              const vWheel = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.024, 8, 16), valveRedMat);
+              vWheel.rotation.x = Math.PI / 2;
+              vWheel.position.set(vx, ny + 0.29, vz);
+              tankGroup.add(vWheel);
+            }
+          } else {
+            // Horizontal or Rectangular: alternate opposite sides & space clearly along wall
+            const faceIndex = total === 2 ? (idx * 2) : (idx % 4);
+            const sideNames = ['front', 'right', 'back', 'left'];
+            const chosenBase = acc.nozzlePos || 'front';
+            const sideOrder = [chosenBase, ...sideNames.filter(n => n !== chosenBase)];
+            const chosen = total === 2 ? (idx === 0 ? chosenBase : ({front:'back',back:'front',left:'right',right:'left'}[chosenBase])) : sideOrder[faceIndex % 4];
+            const isZ = chosen === 'front' || chosen === 'back';
+            const sg = (chosen === 'front' || chosen === 'right') ? 1 : -1;
+            const ringTier = Math.floor(idx / 4);
+            ny += ringTier * 0.65;
+            const d = (isZ ? wallZ : radiusX) + 0.36;
+            const off = (total > 4 ? ((idx % 2) - 0.5) * 0.8 : 0);
+            nx = isZ ? off : sg * d;
+            nz = isZ ? sg * d : off;
+
+            if (kind === 'pipe') {
+              const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.72, 12), steelMat);
+              if (isZ) pipe.rotation.x = Math.PI / 2; else pipe.rotation.z = Math.PI / 2;
+              pipe.position.set(nx, ny, nz);
+              tankGroup.add(pipe);
+            } else {
+              const vx = isZ ? nx : nx + sg * 0.25;
+              const vz = isZ ? nz + sg * 0.25 : nz;
+              const vBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 14), valveRedMat);
+              if (isZ) vBody.rotation.x = Math.PI / 2; else vBody.rotation.z = Math.PI / 2;
+              vBody.position.set(vx, ny, vz);
+              tankGroup.add(vBody);
+              const vStem = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.22, 8), steelMat);
+              vStem.position.set(vx, ny + 0.18, vz);
+              tankGroup.add(vStem);
+              const vWheel = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.024, 8, 16), valveRedMat);
+              vWheel.rotation.x = Math.PI / 2;
+              vWheel.position.set(vx, ny + 0.29, vz);
+              tankGroup.add(vWheel);
+            }
+          }
+        }
+
+        for (let i = 0; i < acc.pipesCount; i++) placeNozzle(i, acc.pipesCount, 'pipe');
+        for (let i = 0; i < acc.valvesCount; i++) placeNozzle(i, acc.valvesCount, 'valve');
 
         updateCameraPosition();
       }
@@ -2223,7 +2526,7 @@
       });
 
       function applyTheme(themeName) {
-        const t = ['navy', 'emerald', 'slate', 'burgundy'].includes(themeName) ? themeName : 'navy';
+        const t = ['navy', 'techblue', 'white', 'black', 'slate', 'emerald', 'burgundy'].includes(themeName) ? themeName : 'navy';
         document.body.setAttribute('data-theme', t);
         document.querySelectorAll('.theme-swatch').forEach(sw => {
           sw.classList.toggle('active', sw.dataset.themePick === t);
@@ -2246,6 +2549,64 @@
         });
       });
 
+      // Accessories event bindings
+      function bindSwitch(id, key) {
+        const node = document.getElementById(id);
+        if (!node) return;
+        node.addEventListener('click', () => {
+          state.acc[key] = !state.acc[key];
+          if (key === 'ladder' && !state.acc.ladder) state.acc.ladderCage = false;
+          syncAccessoriesUI();
+          renderCalculator();
+        });
+      }
+      bindSwitch('sw-ladder', 'ladder');
+      bindSwitch('sw-cage', 'ladderCage');
+      bindSwitch('sw-vent', 'vent');
+      bindSwitch('sw-manhole', 'manhole');
+      bindSwitch('sw-gauge', 'levelGauge');
+      bindSwitch('sw-rail', 'roofRail');
+      bindSwitch('sw-lightning', 'lightning');
+
+      document.getElementById('pipes-minus').addEventListener('click', () => {
+        state.acc.pipesCount = Math.max(0, state.acc.pipesCount - 1);
+        syncAccessoriesUI(); renderCalculator();
+      });
+      document.getElementById('pipes-plus').addEventListener('click', () => {
+        state.acc.pipesCount = Math.min(8, state.acc.pipesCount + 1);
+        syncAccessoriesUI(); renderCalculator();
+      });
+      document.getElementById('acc-pipes-size').addEventListener('change', (e) => {
+        state.acc.pipesSize = e.target.value; renderCalculator();
+      });
+      document.getElementById('valves-minus').addEventListener('click', () => {
+        state.acc.valvesCount = Math.max(0, state.acc.valvesCount - 1);
+        syncAccessoriesUI(); renderCalculator();
+      });
+      document.getElementById('valves-plus').addEventListener('click', () => {
+        state.acc.valvesCount = Math.min(8, state.acc.valvesCount + 1);
+        syncAccessoriesUI(); renderCalculator();
+      });
+      document.getElementById('acc-valves-size').addEventListener('change', (e) => {
+        state.acc.valvesSize = e.target.value; renderCalculator();
+      });
+
+      document.getElementById('acc-ladder-type').addEventListener('change', (e) => {
+        state.acc.ladderType = e.target.value;
+        if (state.acc.ladderType === 'spiral') state.acc.ladderCage = false;
+        syncAccessoriesUI(); renderCalculator();
+      });
+      document.getElementById('acc-vent-pos').addEventListener('change', (e) => {
+        state.acc.ventPos = e.target.value; renderCalculator();
+      });
+      document.getElementById('acc-manhole-pos').addEventListener('change', (e) => {
+        state.acc.manholePos = e.target.value; renderCalculator();
+      });
+      document.getElementById('acc-nozzle-pos').addEventListener('change', (e) => {
+        state.acc.nozzlePos = e.target.value; renderCalculator();
+      });
+
+      syncAccessoriesUI();
       applyTheme(settings.theme);
       applyView('home');
     })();
